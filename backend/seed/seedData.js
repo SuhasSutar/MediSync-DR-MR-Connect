@@ -4,7 +4,8 @@ const User = require('../models/User');
 const Doctor = require('../models/Doctor');
 const MR = require('../models/MR');
 
-dotenv.config({ path: '../.env' });
+const path = require('path');
+dotenv.config({ path: path.join(__dirname, '../.env') });
 
 const seedData = async () => {
   try {

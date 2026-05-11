@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Card, Table, Button, Badge } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../services/api';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const DoctorDashboard = () => {
@@ -20,8 +20,8 @@ const DoctorDashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const statsRes = await axios.get('http://localhost:5000/api/stats');
-        const appointmentsRes = await axios.get('http://localhost:5000/api/appointments');
+        const statsRes = await api.get('/stats');
+        const appointmentsRes = await api.get('/appointments');
         setStats(statsRes.data);
         setAppointments(appointmentsRes.data.slice(0, 5)); // Show latest 5
       } catch (err) {
@@ -34,11 +34,11 @@ const DoctorDashboard = () => {
 
   const handleStatusUpdate = async (id, status) => {
     try {
-      await axios.put(`http://localhost:5000/api/appointments/${id}`, { status });
+      await api.put(`/appointments/${id}`, { status });
       // Refresh data
-      const appointmentsRes = await axios.get('http://localhost:5000/api/appointments');
+      const appointmentsRes = await api.get('/appointments');
       setAppointments(appointmentsRes.data.slice(0, 5));
-      const statsRes = await axios.get('http://localhost:5000/api/stats');
+      const statsRes = await api.get('/stats');
       setStats(statsRes.data);
     } catch (err) {
       console.error(err);

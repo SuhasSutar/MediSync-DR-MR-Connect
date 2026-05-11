@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Card, Form, Button, Alert } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../services/api';
 import { useNavigate } from 'react-router-dom';
 
 const BookAppointment = () => {
@@ -16,7 +16,7 @@ const BookAppointment = () => {
   useEffect(() => {
     const fetchDoctors = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/doctors');
+        const res = await api.get('/doctors');
         setDoctors(res.data);
       } catch (err) {
         console.error(err);
@@ -29,7 +29,7 @@ const BookAppointment = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/appointments', {
+      await api.post('/appointments', {
         doctorId: selectedDoctor,
         date,
         time,

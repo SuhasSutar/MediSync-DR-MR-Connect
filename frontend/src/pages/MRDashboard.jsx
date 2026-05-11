@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Card, Button, Table, Badge } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../services/api';
 import { Link } from 'react-router-dom';
 
 const MRDashboard = () => {
@@ -10,8 +10,8 @@ const MRDashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const statsRes = await axios.get('http://localhost:5000/api/stats');
-        const historyRes = await axios.get('http://localhost:5000/api/appointments');
+        const statsRes = await api.get('/stats');
+        const historyRes = await api.get('/appointments');
         setStats(statsRes.data);
         setHistory(historyRes.data);
       } catch (err) {
