@@ -13,7 +13,7 @@ Password: `123456`
 - Frontend: React.js, Vite, React Bootstrap, React Router DOM, Axios, Context API, Bootstrap Icons, Recharts
 - Backend: Node.js, Express.js, JWT, Helmet, CORS, Morgan
 - Database: MongoDB Atlas Free Tier with automatic seed data
-- Free deployment: Vercel for frontend, Render for backend
+- Free deployment: Vercel for frontend plus optional Vercel serverless API, Render for standalone backend
 
 ## Features
 
@@ -182,19 +182,22 @@ Returns generated report cards for dashboard export views.
    - `FRONTEND_URL=<your Vercel frontend URL>`
 5. Deploy and copy the Render API URL.
 
-### Frontend on Vercel Free
+### Full App on Vercel Free
+
+This repository includes `api/index.js`, which wraps the Express app as a Vercel serverless function. That means Vercel can serve the React frontend and the `/api/*` backend routes from the same domain.
 
 1. Import the same GitHub repository in Vercel.
 2. Framework preset: Vite.
 3. Build command: `npm run build`
 4. Output directory: `dist`
-5. Add:
+5. Optional: add `MONGODB_URI` and `JWT_SECRET` in Vercel Environment Variables for persistent production data. Without `MONGODB_URI`, the live app uses seeded demo data.
+6. If using a separate Render backend instead of Vercel serverless API, add:
 
 ```env
 VITE_API_URL=https://your-render-service.onrender.com/api
 ```
 
-6. Deploy and test login plus appointment booking.
+7. Deploy and test login plus appointment booking.
 
 ## GitHub Repository
 

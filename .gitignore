@@ -11,3 +11,5 @@ yarn-error.log*
 coverage/
 *.local
 stitch-project.png
+
+.vercel
